@@ -96,7 +96,7 @@ def get_chart_data(parameters, employees, filters):
 		if parameter:
 			total_employee = frappe.db.sql(
 				"""select count(*) from
-				`tabEmployee` where """
+				`tabEmployee` where status = 'Active' and """
 				+ parameter_field_name
 				+ """ = %s and company in %s""",
 				(parameter[0], companies),
